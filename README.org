@@ -159,6 +159,7 @@ Reviewed 2026-11-04 against caveman main (=2e068f7=) / ponytail v5.3.3 (=96608e0
 - *ponytail*: v5.3.3 is =/ponytail band= fixes only; =.openclaw/skills/ponytail/SKILL.md= unchanged since 2026-10-13, =ponytail-review=/=-audit= still byte-identical.
 - *humanizer*: only =README.md= sponsorship text and a =.claude-plugin/plugin.json= manifest key since v3.1.0; =SKILL.md= untouched.
 - *pix-optimizer 1.3.5--1.3.9*: =f96d19c= moves the =/optimizer= command to =registerPackageSettings= from =@xynogen/pix-runtime= (external dep, same ceiling as =pix-pretty=; local picker stays =ctx.ui.select=). =6b97306= (2026-10-28) catches the async tail of a failed toggle save in the arrow-key overlay: not applicable, local =run()= is awaited inside the command handler and =saveOptValue= already swallows and warns on write failure. Other commits are version bumps, README, pix-runtime/pix-graph knobs.
+- *engram (gentle-engram pi-v0.6.0)*: ported the shared-mode credential only: =ENGRAM_HTTP_TOKEN= is read at load and sent as =Authorization: Bearer= on every =src/engram.js= HTTP call (=fetchJSON=, =postJSON=, =saveObservation=); absent/empty token keeps the old headers. Not ported: session-owned mode (private runtime token, =engram.sessionOwned=), =mem_update=, history/prompt-search tools, runtime qualification --- =mem_*=/lifecycle surface this port does not expose.
 
 Ported to omp's =ExtensionAPI= (=@oh-my-pi/pi-coding-agent=), which differs from upstream =pi-coding-agent= in ways that required real code changes, not just an import-scope rename:
 
