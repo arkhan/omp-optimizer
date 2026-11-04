@@ -72,11 +72,21 @@ function redactPrivateTags(text) {
 
 const ENGRAM_HTTP = process.env.ENGRAM_HTTP_URL || "http://localhost:7437";
 
+// Modo compartido autenticado (pi-engram 0.6.0): ENGRAM_HTTP_TOKEN => Bearer
+// en cada request. Sin token, los headers quedan idénticos a antes.
+const ENGRAM_TOKEN = process.env.ENGRAM_HTTP_TOKEN || "";
+const httpHeaders = (json) => {
+  const h = {};
+  if (json) h["Content-Type"] = "application/json";
+  if (ENGRAM_TOKEN) h.Authorization = `Bearer ${ENGRAM_TOKEN}`;
+  return Object.keys(h).length ? h : undefined;
+};
+
 async function fetchJSON(url, timeoutMs = 1500) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { signal: ctrl.signal });
+    const res = await fetch(url, { headers: httpHeaders(false), signal: ctrl.signal });
     if (!res.ok) return null;
     return await res.json();
   } catch {
@@ -92,7 +102,7 @@ async function postJSON(url, body, timeoutMs = 2000) {
   try {
     const res = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: httpHeaders(true),
       body: JSON.stringify(body),
       signal: ctrl.signal,
     });
@@ -132,7 +142,7 @@ async function saveObservation(body) {
     try {
       const res = await fetch(method === "POST" ? `${ENGRAM_HTTP}/observations` : lookupUrl, {
         method,
-        headers: method === "POST" ? { "Content-Type": "application/json" } : undefined,
+        headers: httpHeaders(method === "POST"),
         body: method === "POST" ? serialized : undefined,
         signal: ctrl.signal,
       });
