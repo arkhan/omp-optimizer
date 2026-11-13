@@ -11,10 +11,11 @@
  * deliberate divergence: upstream's before_agent_start hook treats
  * `event.systemPrompt` as a plain string and concatenates
  * (`${prompt}\n\n${existing}`) — that's the `@earendil-works/pi-coding-agent`
- * SDK's contract, not omp's. omp's `BeforeAgentStartEventResult.systemPrompt`
- * (array-return) is gone from the installed SDK and silently dropped; the
- * hook here returns `{ systemPromptAppend: prompt }` instead, matching what
- * caveman.ts/ponytail.ts already did pre-refactor (see index.ts notes).
+ * SDK's contract, not omp's. omp's hook receives `event.systemPrompt` as
+ * `string[]` and applies a returned `{ systemPrompt: string[] }` (chained
+ * across handlers), so the hook here appends its fragment to that array.
+ * `{ systemPromptAppend }` is NOT honored by omp 18.20.0 (verified with a
+ * canary extension, 2026-11-13): returning it silently injects nothing.
  */
 
 import type {
@@ -84,10 +85,19 @@ export function createMode<L extends string>(
 	}
 
 	// Inject the mode's prompt via before_agent_start.
-	pi.on("before_agent_start", async (_event, _ctx) => {
+	pi.on("before_agent_start", async (event, _ctx) => {
 		const prompt = buildPrompt(level);
 		if (!prompt) return undefined;
-		return { systemPromptAppend: prompt };
+		const current: unknown = event?.systemPrompt;
+		const base: string[] = Array.isArray(current)
+			? current
+			: typeof current === "string" && current
+				? [current]
+				: [];
+		// Handlers may re-run for the same submission (source-base retry): skip
+		// when this exact fragment is already in the chained base.
+		if (base.includes(prompt)) return undefined;
+		return { systemPrompt: [...base, prompt] };
 	});
 
 	// Restore live level from the session log on load.
