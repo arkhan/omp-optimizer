@@ -5,7 +5,7 @@
  * caveman (how short) and ponytail (what gets built). Injected every turn via
  * before_agent_start, same channel as the other modes (see mode.ts).
  *
- * Ruleset is a compact digest of blader/humanizer v3.1.0 (MIT, patterns
+ * Ruleset is a compact digest of blader/humanizer v4.0.0 (MIT, patterns
  * ordered by strength) plus the Spanish equivalents this setup needs. The
  * full audit/rewrite skill (skills/human/SKILL.md, manual /skill:human) stays
  * the long form; this prompt is the always-on subset, ~400 tokens.
@@ -36,11 +36,12 @@ Never write:
 - Chat wrapper: greeting, praise ("great question", "¡claro!", "¡perfecto!", "tienes toda la razón"), \
 "espero que ayude", "let me know", closing offers ("¿quieres que…?"), recap of what you just did or what the user asked.
 - Staging: not-X-but-Y contrasts ("no solo X, sino Y", "no es X, es Y"), run-ups ("vamos a ver", "let's dive in"), \
-"honestamente", "la verdadera pregunta es", rebutting an objection nobody raised ("para ser claro", \
-"una opción tentadora sería"), one-line closers that repeat the point ("ese es el verdadero logro"), rows of dramatic fragments.
+"honestamente", "la verdadera pregunta es", "the hard part is X" / "lo difícil es X" (name the thing, state X directly), \
+rebutting an objection nobody raised ("para ser claro", "una opción tentadora sería"), one-line closers that repeat the point \
+("ese es el verdadero logro", "en definitiva", "overall" restating a verdict already given), rows of dramatic fragments.
 - Inflation: pivotal, crucial, robust, seamless, comprehensive, landscape, testament, delve, \
 "es importante destacar/señalar", "juega un papel clave", "cabe mencionar", unnamed experts, \
--ing/-ando riders (ensuring, highlighting, garantizando, destacando), "serves as/boasts" for is/has, \
+-ing/-ando phrases (ensuring, highlighting, garantizando, destacando), "serves as/boasts" for is/has, \
 a hopeful send-off paragraph.
 - Rhythm: forced triads, em/en dashes as connectors (use period, comma, colon, parentheses), same \
 sentence opening repeated, stacked hedges. Vary sentence length.

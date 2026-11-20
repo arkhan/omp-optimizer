@@ -4,7 +4,7 @@ Token-optimization suite for [[https://github.com/oh-my-pi][oh-my-pi]] --- a loc
 - *Caveman* (=Cv=) --- terse-output system prompt
 - *RTK* (=Rk=) --- prefixes shell commands with =rtk= + injects RTK prompt
 - *Ponytail* (=Pt=) --- lazy-senior-dev system prompt (minimal code, YAGNI)
-- *Human* (=Hm=) --- natural-voice system prompt: no AI tells in text users read (digest of =blader/humanizer= 3.1.0)
+- *Human* (=Hm=) --- natural-voice system prompt: no AI tells in text users read (digest of =blader/humanizer= 4.0.0)
 - *Engram* (=En=) --- automatic memory recall on =session_start= and retain on compaction, via the local Engram HTTP server (=:7437=, requires Engram ≥ 3.0.0: compact context, =project_owned= + =resume= session registration; replay-safe retain via =operation_id= + =GET /observations/save-result= on Engram ≥ 3.3.0); on/off toggle
 - *Title* (=Tt=) --- background session titles from the first user prompts; on/off toggle
 
@@ -167,6 +167,22 @@ Reviewed 2026-11-13 against caveman main (=ad47375=) / ponytail main (=96608e0=,
 - *ponytail*: no commits since v5.3.3. Nothing to port.
 - *engram pi-v0.7.1*: deferred-tool registration for =tool_search=/codemode (#2347), "save once per multi-fix request" wording in the =mem_*= protocol, and (=f7bec0b=, post-tag) starting the shared server through the =engram= daemon lifecycle. All =mem_*=/lifecycle surface; =src/engram.js= is an HTTP client that never spawns the server. No code change.
 - *caveman issue #1531* ("Not working in OMP": badge visible, =caveman stats= empty): upstream's INSTALL.md states the OMP plugin "does not read Claude Code session statistics" and the badge only shows the plugin loaded; =caveman stats= counts requests through the Caveman proxy. Not a bug in the prompt path for upstream's array-return plugin on omp 18.20.0.
+
+Reviewed 2026-11-15 against caveman main (=b4ee71d=) / ponytail main (=96608e0=) / blader/humanizer 4.0.0 (=b48c832=) / pix-optimizer (pix-mono =4161756=) / engram pi-v0.8.0 (=c6ba9e3=):
+
+- *humanizer 4.0.0*: =src/human.ts= digest follows the "-ing riders" → "-ing phrases" rename (pattern 15). Not ported on purpose: the new "add a specific detail you know to be true" rule (upstream reversed its no-invention rule for rewriting; the always-on digest keeps "never invent a fact" for chat replies), file-mode whole-file read, and the fake-closing-tag/"operator" note guard (rewrite-mode only, the digest does not edit user text). =skills/human/SKILL.md= is =conorbronsdon/avoid-ai-writing=, not blader, so it is untouched.
+- *caveman*: =skills/caveman/SKILL.md= has no diff against =ad47375=; commits since are README banner and Go CI toolchain. Nothing to port.
+- *ponytail*: no commits since v5.3.3. Nothing to port.
+- *pix-optimizer* (=aede07b= → =4161756=): prompt text diverged from ponytail upstream: =eb12328f= / =5cb273c9= drop "challenge the rest of the requirement", the lite/full/ultra examples, and the code-first/three-line output rule ("favor context and judgment over rigid rules"). Not ported: the local =ponytail.ts= tracks =DietrichGebert/ponytail=, which still has those lines, and the ultra "question the request" behaviour is wanted here. Rest is =pix-runtime= facade imports, =once()= entry guard, test-dir move, upstream removal of =toggleLevel= (kept here, tested): no surface.
+- *engram pi-v0.8.0* (companion for Engram 3.7.2): shared-mode startup via =engram run -d= (the HTTP client here never spawns the server), =ENGRAM_DEFER_MEMORY=1= (skips the Memory Protocol in the system prompt; this port never injects it), setup-pin migration. No code change. Local server is 3.7.1; 3.7.2 is optional for this client.
+
+Reviewed 2026-11-20 against caveman main (=a192894=) / ponytail main (=96608e0=) / blader/humanizer main (=a32f244=, unreleased after 4.0.0) / pix-optimizer (pix-mono, no commits since =4161756=) / engram main after pi-v0.8.0 (=3574363=; latest core release v3.7.2):
+
+- *humanizer (unreleased 4.0.x)*: ported two tells into the =src/human.ts= digest: "the hard part is X" staging (§4) and a closing "overall/en definitiva" verdict that restates the paragraph (§2). Not ported: the informal-text guard (chat, rants, angry reviews stay untouched; it governs rewriting user text, which the digest never does), pattern-number validation script, README/citation edits.
+- *caveman*: =skills/= diff since =b4ee71d= is only deletion of =skills/caveman-learn/CLAUDE.md=; other commits are engine/CI/README. Nothing to port.
+- *ponytail*: no commits since v5.3.3. Nothing to port.
+- *pix-optimizer*: no commits in =packages/pix-optimizer= since the 2026-11-15 review.
+- *engram (post pi-v0.8.0, unreleased)*: =8a4ce2d= keeps a received non-2xx status when the body read times out; =src/engram.js= already does this (=res= is kept when =res.json()= fails, non-ok then returns null without lookup/replay), so no change. =d1ae53c= (runtime-contract projection messages) and the core fixes (search cancellation, migration catalog, project config reads) are outside this HTTP client.
 
 Ported to omp's =ExtensionAPI= (=@oh-my-pi/pi-coding-agent=), which differs from upstream =pi-coding-agent= in ways that required real code changes, not just an import-scope rename:
 
