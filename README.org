@@ -184,6 +184,14 @@ Reviewed 2026-11-20 against caveman main (=a192894=) / ponytail main (=96608e0=)
 - *pix-optimizer*: no commits in =packages/pix-optimizer= since the 2026-11-15 review.
 - *engram (post pi-v0.8.0, unreleased)*: =8a4ce2d= keeps a received non-2xx status when the body read times out; =src/engram.js= already does this (=res= is kept when =res.json()= fails, non-ok then returns null without lookup/replay), so no change. =d1ae53c= (runtime-contract projection messages) and the core fixes (search cancellation, migration catalog, project config reads) are outside this HTTP client.
 
+Reviewed 2026-11-24 against pix-mono (=bfc96218=) / caveman main (=47c61be=) / ponytail main (=ebd8654=) / blader/humanizer main (=a32f244=) / engram main:
+
+- *pix-optimizer*: only version bumps for pi 1.6.0 / =pix-runtime= 0.22.2 plus test tweaks. No surface here.
+- *caveman*: =skills/caveman/SKILL.md= unchanged. Diffs touch =cavecrew=, =caveman-compress= (validate.py), =caveman-explore=, =caveman-stats=: none are bundled here. Nothing to port.
+- *ponytail*: =skills/= and =.openclaw/= unchanged since =96608e0=; new commits are hooks/band fixes. Nothing to port.
+- *humanizer*: no commits after =a32f244=. Nothing to port.
+- *engram*: =plugin/pi= changes (managed companion pin migration, doctor) are outside this HTTP client.
+
 Ported to omp's =ExtensionAPI= (=@oh-my-pi/pi-coding-agent=), which differs from upstream =pi-coding-agent= in ways that required real code changes, not just an import-scope rename:
 
 - *Hook return contract (corrected 2026-11-13).* omp 18.20.0 passes =event.systemPrompt= as a =string[]= and applies a returned ={ systemPrompt: string[] | string }= (chained across handlers); =BeforeAgentStartEventResult.systemPromptAppend= is *not* honored --- a canary extension returning it injected nothing, while the array form worked (=omp --no-session --no-rules -e canary.cjs -p "what is the project secret code?"=). The 2026-09 note that blamed the array return and switched every hook to ={ systemPromptAppend }= was wrong for this SDK: from then until 2026-11-13 =caveman=/=ponytail=/=human= injected nothing (badge on, prompt absent). =createMode()= now returns ={ systemPrompt: [...event.systemPrompt, prompt] }= (skipped when the fragment is already in the base, since handlers can re-run), covered by =src/mode.test.ts=. If a future omp changes the contract again, re-run the canary rather than trusting this note.
