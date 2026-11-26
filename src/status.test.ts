@@ -115,7 +115,7 @@ describe("toolIcon — symbolPreset switching", () => {
 		return {
 			ui: {
 				setStatus: () => {},
-				theme: { fg: (_c: string, t: string) => t, getSymbolPreset: () => preset },
+				theme: { fg: (_c: string, t: string) => t, symbols: { preset } },
 			},
 		} as const;
 	}

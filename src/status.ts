@@ -171,7 +171,7 @@ export class OptimizerStatus {
 	/** Repaint the shared cell from current states. */
 	paint(ctx: Pick<ExtensionContext, "ui">): void {
 		this.lastCtx = ctx;
-		activePreset = ctx.ui.theme.getSymbolPreset?.() ?? activePreset;
+		activePreset = ctx.ui.theme.symbols?.preset ?? activePreset;
 		const text = renderStatus(this.states, (c, t) => ctx.ui.theme.fg(c, t));
 		ctx.ui.setStatus(STATUS_KEY, text);
 	}
