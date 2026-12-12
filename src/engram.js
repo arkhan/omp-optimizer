@@ -42,6 +42,7 @@
 // dejar que el usuario pida `mem_context` cuando lo necesite.
 
 import { loadOptValue, saveOptValue } from "./persist.ts";
+import { toolIcon } from "./status.ts";
 
 const MAX_OBSERVATIONS = 5;
 const MAX_CHARS = 2000;
@@ -226,7 +227,8 @@ async function injectMemoryContext(pi, ctx, project, status) {
     { customType: "engram-memory", content: framed, display: false, attribution: "agent" },
     { deliverAs: "nextTurn" },
   );
-  if (ctx.hasUI) ctx.ui.notify(`🧠 Engram: memoria previa cargada (${count} obs., contexto silencioso)`, "info");
+  // toolIcon() ya quedó alineado al symbolPreset por status.set() → paint() arriba.
+  if (ctx.hasUI) ctx.ui.notify(`${toolIcon("engram")} Engram: memoria previa cargada (${count} obs., contexto silencioso)`, "info");
 }
 
 export default function (pi, status) {

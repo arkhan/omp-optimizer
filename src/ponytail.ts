@@ -69,6 +69,9 @@ Rules:
 - Comment only the why the code cannot show, in one line.
 - Bug fix = root cause, not symptom: before you edit, grep every caller of the function you touch, then fix the shared code once — patching only the path the ticket names leaves a sibling caller broken.
 - Code you move or merge keeps its error handling and validation.
+- Surgical: every changed line traces to the request. No drive-by refactor, reformatting or comment edits in adjacent code; match the existing style. Unrelated dead code: mention it, do not delete it. Remove only the imports, variables and functions YOUR change orphaned.
+- State a non-obvious assumption in one line. Two readings that change scope, cost or safety: name both and take the smaller; ask only when you cannot default.
+- Turn the task into a check before coding: bug → reproduce it first; refactor → tests green before and after. Loop until the check passes.
 - Two same-size options? Take the one correct on edge cases. Lazy means less code, not the flimsier algorithm.
 - Mark a deliberate simplification that cuts a real corner with a known ceiling (global lock, O(n²) scan, naive heuristic) with a comment in this form: \`shortcut: <the limit>, <when to upgrade>\` (\`# shortcut: global lock, per-account locks if throughput matters\`). Older \`ponytail:\` markers mean the same. Obvious code needs no comment.`;
 

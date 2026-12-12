@@ -206,6 +206,14 @@ describe("buildPrompt", () => {
 		expect(full).toContain("Older `ponytail:` markers");
 	});
 
+	it("keeps changes surgical, states assumptions and defines a check first", () => {
+		const full = buildPrompt("full");
+		expect(full).toContain("every changed line traces to the request");
+		expect(full).toContain("Remove only the imports, variables and functions YOUR change orphaned");
+		expect(full).toContain("State a non-obvious assumption");
+		expect(full).toContain("Turn the task into a check before coding");
+	});
+
 	it("ends the reply with skipped/unchecked lines", () => {
 		expect(buildPrompt("full")).toContain("what you skipped or did not check");
 	});
